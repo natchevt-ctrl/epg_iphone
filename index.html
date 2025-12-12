@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>EPG Guide</title>
+
+  <link rel="manifest" href="manifest.json" />
+   <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">EPG</div>
+      <div>
+        <div class="title">EPG Guide</div>
+        <div class="subtitle" id="envSubtitle">Bulgaria</div>
+      </div>
+    </div>
+
+    <button id="refreshBtn" class="btn ghost" title="Refresh">↻</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="now">Now</button>
+    <button class="tab" data-tab="search">Search</button>
+    <button class="tab" data-tab="channels">Channels</button>
+  </nav>
+
+  <main class="main">
+    <!-- NOW -->
+    <section id="tab-now" class="pane active">
+      <div class="row">
+        <label class="label">Country</label>
+        <select id="countryNow" class="select"></select>
+      </div>
+      <div class="row">
+        <button class="btn" id="loadNowBtn">Load Now</button>
+      </div>
+      <div id="nowList" class="list"></div>
+    </section>
+
+    <!-- SEARCH -->
+    <section id="tab-search" class="pane">
+      <div class="row">
+        <label class="label">Country</label>
+        <select id="countrySearch" class="select"></select>
+      </div>
+      <div class="row">
+        <input id="searchInput" class="input" placeholder="UFC, F1, NBA, Real Madrid..." />
+        <button class="btn" id="searchBtn">Go</button>
+      </div>
+      <div id="searchList" class="list"></div>
+    </section>
+
+    <!-- CHANNELS -->
+    <section id="tab-channels" class="pane">
+      <div class="row">
+        <label class="label">Country</label>
+        <select id="countryChannels" class="select"></select>
+      </div>
+
+      <div class="row">
+        <input id="channelFilter" class="input" placeholder="Filter channels..." />
+        <button class="btn" id="loadChannelsBtn">Load</button>
+      </div>
+
+      <div class="row">
+        <label class="label">Day</label>
+        <input id="dayPicker" class="input" type="date" />
+      </div>
+
+      <div class="row">
+        <label class="label">Selected channel</label>
+        <div id="selectedChannel" class="pill">None</div>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="loadScheduleBtn" disabled>Load Schedule</button>
+      </div>
+
+      <div class="split">
+        <div>
+          <div class="sectionTitle">Channels</div>
+          <div id="channelsList" class="list compact"></div>
+        </div>
+        <div>
+          <div class="sectionTitle">Schedule</div>
+          <div id="scheduleList" class="list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="status">Ready.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
