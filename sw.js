@@ -1,4 +1,4 @@
-const CACHE = "epg-pwa-v1";
+const CACHE = "epg-pwa-v2";
 const ASSETS = [
   "./",
   "./index.html",
